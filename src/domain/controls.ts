@@ -7,5 +7,6 @@ export const controls: Field[] = [
 export const scenarios: Scenario[] = [
   {name: '窄幅字带', description: '单条需 2 m，与同批膜的卡尺和厚度记录一起复算。', values: {target: 2, diameterError: 0.25, thicknessError: 5}},
   {name: '长展板贴面', description: '单条需 5.6 m，卡尺余量增加到 0.4 mm，膜厚余量设 8 μm。', values: {target: 5.6, diameterError: 0.4, thicknessError: 8}},
+  {name: '长片排产', description: '单条需 1.2 m 的连续长片，按标准卡尺 0.25 mm、膜厚 5 μm 余量判定临界与可排。', values: {target: 1.2, diameterError: 0.25, thicknessError: 5}},
   {name: '来料复量', description: '椭圆料卷放宽卡尺和膜厚误差，优先评估长度 4 m 的中型展板。', values: {target: 4, diameterError: 0.8, thicknessError: 16}},
 ]

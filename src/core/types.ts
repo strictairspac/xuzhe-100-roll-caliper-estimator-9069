@@ -16,4 +16,58 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type RemeasureVerdict = 'ready' | 'borderline' | 'short'
+export type Remeasurement = {
+  id: string
+  itemId: string
+  itemName: string
+  at: string
+  outerX: number
+  outerY: number
+  coreX: number
+  coreY: number
+  thickness: number
+  trim: number
+  target: number
+  diameterError: number
+  thicknessError: number
+  calibrated: boolean
+  center: number
+  low: number
+  high: number
+  verdict: RemeasureVerdict
+}
+export type ConflictGroup = { itemId: string; itemName: string; ids: string[]; reason: string }
+export type ListEntry = {
+  itemId: string
+  itemName: string
+  remeasureId: string
+  at: string
+  verdict: RemeasureVerdict
+  outerX: number
+  outerY: number
+  coreX: number
+  coreY: number
+  thickness: number
+  center: number
+  low: number
+  high: number
+  target: number
+}
+export type DailyList = {
+  id: string
+  at: string
+  frozenAt: string
+  target: number
+  slots: number
+  entries: ListEntry[]
+  readings: Remeasurement[]
+}
+export type State = {
+  items: Item[]
+  runs: Snapshot[]
+  handoffs: Handoff[]
+  remeasurements: Remeasurement[]
+  dailyList: DailyList | null
+  role: Role
+}
